@@ -1,0 +1,713 @@
+// Neuro-Transit Database Schema
+// PostgreSQL database for relational data
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================
+// USER MANAGEMENT & AUTHENTICATION
+// ============================================
+
+enum UserRole {
+  USER
+  ADMIN
+  EMERGENCY_SERVICE
+  FLEET_MANAGER
+}
+
+enum UserStatus {
+  ACTIVE
+  SUSPENDED
+  BANNED
+  PENDING_VERIFICATION
+}
+
+model User {
+  id                String              @id @default(uuid())
+  email             String              @unique
+  password          String
+  role              UserRole            @default(USER)
+  status            UserStatus          @default(ACTIVE)
+  firstName         String
+  lastName          String
+  phone             String?             @unique
+  profileImage      String?
+  driverLicense     String?             @unique
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+  lastLoginAt       DateTime?
+
+  // Relationships
+  wallet            Wallet?
+  trips             Trip[]
+  violations        Violation[]
+  driverScore       DriverScore?
+  vehicleInfo       VehicleInfo[]
+  sosAlerts         SOSAlert[]
+  communityReports  CommunityReport[]
+  ecoPoints         EcoPoints?
+  familyContacts    FamilyContact[]
+  fleetMemberships  FleetMembership[]
+  
+  @@index([email])
+  @@index([role])
+}
+
+// ============================================
+// FINANCIAL MANAGEMENT
+// ============================================
+
+enum TransactionType {
+  TRIP_CHARGE
+  WALLET_RECHARGE
+  REFUND
+  REWARD_REDEMPTION
+  FINE_PAYMENT
+  AUTO_RECHARGE
+}
+
+enum TransactionStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  CANCELLED
+}
+
+model Wallet {
+  id                  String              @id @default(uuid())
+  userId              String              @unique
+  balance             Float               @default(0)
+  autoRechargeEnabled Boolean             @default(false)
+  autoRechargeThreshold Float             @default(100)
+  autoRechargeAmount  Float               @default(500)
+  totalSpent          Float               @default(0)
+  totalRecharged      Float               @default(0)
+  currency            String              @default("USD")
+  createdAt           DateTime            @default(now())
+  updatedAt           DateTime            @updatedAt
+
+  user                User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  transactions        Transaction[]
+  
+  @@index([userId])
+}
+
+model Transaction {
+  id              String              @id @default(uuid())
+  walletId        String
+  type            TransactionType
+  status          TransactionStatus   @default(PENDING)
+  amount          Float
+  balanceBefore   Float
+  balanceAfter    Float
+  description     String?
+  tripId          String?
+  violationId     String?
+  paymentGatewayRef String?
+  metadata        Json?
+  createdAt       DateTime            @default(now())
+
+  wallet          Wallet              @relation(fields: [walletId], references: [id], onDelete: Cascade)
+  trip            Trip?               @relation(fields: [tripId], references: [id])
+  violation       Violation?          @relation(fields: [violationId], references: [id])
+  
+  @@index([walletId])
+  @@index([tripId])
+  @@index([createdAt])
+}
+
+// ============================================
+// TRIP MANAGEMENT & TRACKING
+// ============================================
+
+enum TripStatus {
+  ACTIVE
+  COMPLETED
+  CANCELLED
+  PAUSED
+}
+
+enum RouteType {
+  FASTEST
+  SHORTEST
+  ECO_FRIENDLY
+  SCENIC
+}
+
+model Trip {
+  id                String              @id @default(uuid())
+  userId            String
+  vehicleId         String?
+  status            TripStatus          @default(ACTIVE)
+  routeType         RouteType           @default(FASTEST)
+  
+  // Location Data
+  startLat          Float
+  startLng          Float
+  endLat            Float?
+  endLng            Float?
+  startAddress      String?
+  endAddress        String?
+  
+  // Trip Metrics
+  distanceKm        Float               @default(0)
+  durationMinutes   Int                 @default(0)
+  averageSpeed      Float               @default(0)
+  maxSpeed          Float               @default(0)
+  
+  // Financial
+  baseRate          Float               @default(0.5)
+  congestionFactor  Float               @default(1.0)
+  totalCost         Float               @default(0)
+  
+  // Environmental
+  carbonFootprint   Float               @default(0)
+  ecoPointsEarned   Int                 @default(0)
+  
+  // Timestamps
+  startTime         DateTime            @default(now())
+  endTime           DateTime?
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+
+  user              User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  vehicle           VehicleInfo?        @relation(fields: [vehicleId], references: [id])
+  telemetryData     TripTelemetry[]
+  transactions      Transaction[]
+  routePoints       RoutePoint[]
+  
+  @@index([userId])
+  @@index([status])
+  @@index([startTime])
+}
+
+model TripTelemetry {
+  id              String              @id @default(uuid())
+  tripId          String
+  timestamp       DateTime            @default(now())
+  
+  // Location
+  latitude        Float
+  longitude       Float
+  altitude        Float?
+  
+  // Vehicle Data
+  speed           Float
+  rpm             Int?
+  fuelLevel       Float?
+  batteryLevel    Float?
+  engineTemp      Int?
+  
+  // Driving Behavior
+  acceleration    Float?
+  braking         Float?
+  gForce          Float?
+  
+  // Road Conditions
+  roadQuality     Int?              // 1-5 scale
+  
+  trip            Trip                @relation(fields: [tripId], references: [id], onDelete: Cascade)
+  
+  @@index([tripId])
+  @@index([timestamp])
+}
+
+model RoutePoint {
+  id              String              @id @default(uuid())
+  tripId          String
+  sequence        Int
+  latitude        Float
+  longitude       Float
+  timestamp       DateTime            @default(now())
+  
+  trip            Trip                @relation(fields: [tripId], references: [id], onDelete: Cascade)
+  
+  @@index([tripId])
+  @@unique([tripId, sequence])
+}
+
+// ============================================
+// DRIVER SCORING & SAFETY
+// ============================================
+
+model DriverScore {
+  id                    String              @id @default(uuid())
+  userId                String              @unique
+  overallScore          Int                 @default(100)
+  
+  // Score Components
+  speedingScore         Int                 @default(100)
+  brakingScore          Int                 @default(100)
+  laneDisciplineScore   Int                 @default(100)
+  accelerationScore     Int                 @default(100)
+  
+  // Statistics
+  totalTrips            Int                 @default(0)
+  totalDistance         Float               @default(0)
+  safeTrips             Int                 @default(0)
+  violations            Int                 @default(0)
+  
+  // Rankings
+  cityRank              Int?
+  nationalRank          Int?
+  
+  lastCalculated        DateTime            @default(now())
+  createdAt             DateTime            @default(now())
+  updatedAt             DateTime            @updatedAt
+
+  user                  User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([userId])
+  @@index([overallScore])
+}
+
+// ============================================
+// VEHICLE MANAGEMENT
+// ============================================
+
+enum VehicleType {
+  CAR
+  MOTORCYCLE
+  TRUCK
+  BUS
+  EV
+}
+
+enum VehicleStatus {
+  ACTIVE
+  MAINTENANCE
+  DECOMMISSIONED
+}
+
+model VehicleInfo {
+  id                String              @id @default(uuid())
+  userId            String
+  type              VehicleType
+  status            VehicleStatus       @default(ACTIVE)
+  
+  make              String
+  model             String
+  year              Int
+  licensePlate      String              @unique
+  vin               String?             @unique
+  color             String?
+  
+  // EV Specific
+  isElectric        Boolean             @default(false)
+  batteryCapacity   Float?
+  currentRange      Float?
+  
+  // Maintenance
+  lastServiceDate   DateTime?
+  nextServiceDue    DateTime?
+  odometerReading   Float?
+  
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+
+  user              User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  trips             Trip[]
+  maintenanceAlerts MaintenanceAlert[]
+  
+  @@index([userId])
+  @@index([licensePlate])
+}
+
+model MaintenanceAlert {
+  id              String              @id @default(uuid())
+  vehicleId       String
+  alertType       String              // "ENGINE_VIBRATION", "BATTERY_LOW", "SERVICE_DUE"
+  severity        String              // "LOW", "MEDIUM", "HIGH", "CRITICAL"
+  message         String
+  isResolved      Boolean             @default(false)
+  resolvedAt      DateTime?
+  createdAt       DateTime            @default(now())
+
+  vehicle         VehicleInfo         @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+  
+  @@index([vehicleId])
+  @@index([isResolved])
+}
+
+// ============================================
+// VIOLATIONS & ENFORCEMENT
+// ============================================
+
+enum ViolationType {
+  SPEEDING
+  WRONG_SIDE
+  RED_LIGHT
+  NO_HELMET
+  SEAT_BELT
+  DRUNK_DRIVING
+  GPS_SPOOFING
+  OTHER
+}
+
+enum ViolationStatus {
+  PENDING
+  CONFIRMED
+  APPEALED
+  PAID
+  DISMISSED
+}
+
+model Violation {
+  id                String              @id @default(uuid())
+  userId            String
+  type              ViolationType
+  status            ViolationStatus     @default(PENDING)
+  
+  // Details
+  description       String
+  location          String?
+  latitude          Float?
+  longitude         Float?
+  
+  // Evidence
+  imageUrl          String?
+  videoUrl          String?
+  
+  // Financial
+  fineAmount        Float
+  isPaid            Boolean             @default(false)
+  paidAt            DateTime?
+  
+  // Metadata
+  detectedBy        String?             // "CAMERA_001", "MANUAL_ADMIN", "AI_SYSTEM"
+  detectedAt        DateTime            @default(now())
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+
+  user              User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  transactions      Transaction[]
+  
+  @@index([userId])
+  @@index([status])
+  @@index([detectedAt])
+}
+
+// ============================================
+// EMERGENCY SERVICES
+// ============================================
+
+enum SOSStatus {
+  ACTIVE
+  RESPONDED
+  RESOLVED
+  FALSE_ALARM
+}
+
+model SOSAlert {
+  id              String              @id @default(uuid())
+  userId          String
+  status          SOSStatus           @default(ACTIVE)
+  
+  latitude        Float
+  longitude       Float
+  address         String?
+  
+  message         String?
+  emergencyType   String?             // "ACCIDENT", "MEDICAL", "BREAKDOWN", "OTHER"
+  
+  respondedBy     String?
+  respondedAt     DateTime?
+  resolvedAt      DateTime?
+  
+  createdAt       DateTime            @default(now())
+  updatedAt       DateTime            @updatedAt
+
+  user            User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([userId])
+  @@index([status])
+  @@index([createdAt])
+}
+
+model FamilyContact {
+  id              String              @id @default(uuid())
+  userId          String
+  name            String
+  relationship    String
+  phone           String
+  email           String?
+  isEmergencyContact Boolean          @default(true)
+  
+  createdAt       DateTime            @default(now())
+
+  user            User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([userId])
+}
+
+// ============================================
+// GAMIFICATION & REWARDS
+// ============================================
+
+model EcoPoints {
+  id                  String              @id @default(uuid())
+  userId              String              @unique
+  totalPoints         Int                 @default(0)
+  pointsRedeemed      Int                 @default(0)
+  pointsAvailable     Int                 @default(0)
+  
+  // Achievements
+  greenRoutesUsed     Int                 @default(0)
+  lowRPMTrips         Int                 @default(0)
+  carPoolTrips        Int                 @default(0)
+  
+  level               Int                 @default(1)
+  nextLevelPoints     Int                 @default(1000)
+  
+  createdAt           DateTime            @default(now())
+  updatedAt           DateTime            @updatedAt
+
+  user                User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  redemptions         PointRedemption[]
+  
+  @@index([userId])
+  @@index([totalPoints])
+}
+
+model PointRedemption {
+  id              String              @id @default(uuid())
+  ecoPointsId     String
+  pointsUsed      Int
+  rewardType      String              // "TOLL_DISCOUNT", "PARKING_COUPON", "FUEL_VOUCHER"
+  rewardValue     Float
+  description     String?
+  
+  createdAt       DateTime            @default(now())
+
+  ecoPoints       EcoPoints           @relation(fields: [ecoPointsId], references: [id], onDelete: Cascade)
+  
+  @@index([ecoPointsId])
+}
+
+// ============================================
+// COMMUNITY FEATURES
+// ============================================
+
+enum ReportStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+  RESOLVED
+}
+
+model CommunityReport {
+  id              String              @id @default(uuid())
+  userId          String
+  reportType      String              // "POTHOLE", "TRAFFIC_LIGHT", "ACCIDENT", "ROAD_DAMAGE"
+  status          ReportStatus        @default(PENDING)
+  
+  latitude        Float
+  longitude       Float
+  address         String?
+  
+  description     String
+  imageUrl        String?
+  
+  upvotes         Int                 @default(0)
+  karmaPointsEarned Int               @default(0)
+  
+  verifiedBy      String?
+  verifiedAt      DateTime?
+  resolvedAt      DateTime?
+  
+  createdAt       DateTime            @default(now())
+  updatedAt       DateTime            @updatedAt
+
+  user            User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([userId])
+  @@index([status])
+  @@index([reportType])
+}
+
+// ============================================
+// INFRASTRUCTURE MONITORING
+// ============================================
+
+enum InfrastructureType {
+  TOLL_GATE
+  CAMERA
+  CHARGING_STATION
+  TRAFFIC_LIGHT
+  PARKING_LOT
+}
+
+enum InfrastructureStatus {
+  ONLINE
+  OFFLINE
+  MAINTENANCE
+  ERROR
+}
+
+model Infrastructure {
+  id              String              @id @default(uuid())
+  name            String
+  type            InfrastructureType
+  status          InfrastructureStatus @default(ONLINE)
+  
+  latitude        Float
+  longitude       Float
+  address         String?
+  
+  // Capacity & Usage
+  capacity        Int?
+  currentUsage    Int                 @default(0)
+  
+  // Metadata
+  installDate     DateTime?
+  lastMaintenanceDate DateTime?
+  nextMaintenanceDate DateTime?
+  
+  // Charging Station Specific
+  availablePlugs  Int?
+  plugTypes       String[]
+  
+  uptime          Float               @default(100)
+  lastPingAt      DateTime            @default(now())
+  
+  createdAt       DateTime            @default(now())
+  updatedAt       DateTime            @updatedAt
+
+  chargingReservations ChargingReservation[]
+  
+  @@index([type])
+  @@index([status])
+  @@index([latitude, longitude])
+}
+
+model ChargingReservation {
+  id                String              @id @default(uuid())
+  infrastructureId  String
+  userId            String
+  
+  startTime         DateTime
+  endTime           DateTime
+  slotNumber        Int
+  
+  status            String              @default("RESERVED") // "RESERVED", "ACTIVE", "COMPLETED", "CANCELLED"
+  
+  createdAt         DateTime            @default(now())
+
+  infrastructure    Infrastructure      @relation(fields: [infrastructureId], references: [id], onDelete: Cascade)
+  
+  @@index([infrastructureId])
+  @@index([userId])
+  @@index([startTime])
+}
+
+// ============================================
+// FLEET MANAGEMENT
+// ============================================
+
+model Fleet {
+  id              String              @id @default(uuid())
+  name            String
+  companyName     String
+  adminEmail      String
+  
+  totalVehicles   Int                 @default(0)
+  activeVehicles  Int                 @default(0)
+  
+  subscriptionPlan String             @default("BASIC")
+  subscriptionExpiry DateTime?
+  
+  createdAt       DateTime            @default(now())
+  updatedAt       DateTime            @updatedAt
+
+  memberships     FleetMembership[]
+  
+  @@index([companyName])
+}
+
+model FleetMembership {
+  id              String              @id @default(uuid())
+  fleetId         String
+  userId          String
+  
+  role            String              @default("DRIVER") // "DRIVER", "MANAGER"
+  joinedAt        DateTime            @default(now())
+  
+  fleet           Fleet               @relation(fields: [fleetId], references: [id], onDelete: Cascade)
+  user            User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([fleetId])
+  @@index([userId])
+  @@unique([fleetId, userId])
+}
+
+// ============================================
+// TRAFFIC ANALYTICS
+// ============================================
+
+model TrafficData {
+  id              String              @id @default(uuid())
+  roadSegmentId   String
+  timestamp       DateTime            @default(now())
+  
+  averageSpeed    Float
+  vehicleCount    Int
+  congestionLevel Float               // 0.0 to 1.0
+  
+  predictedCongestion Float?          // For next hour
+  
+  createdAt       DateTime            @default(now())
+  
+  @@index([roadSegmentId])
+  @@index([timestamp])
+}
+
+model RoadSegment {
+  id              String              @id @default(uuid())
+  name            String
+  startLat        Float
+  startLng        Float
+  endLat          Float
+  endLng          Float
+  
+  lengthKm        Float
+  speedLimit      Int
+  
+  // Quality Metrics
+  qualityScore    Float               @default(5.0)
+  lastInspected   DateTime?
+  
+  createdAt       DateTime            @default(now())
+  updatedAt       DateTime            @updatedAt
+  
+  @@index([name])
+}
+
+// ============================================
+// DYNAMIC PRICING
+// ============================================
+
+model PricingConfig {
+  id                  String              @id @default(uuid())
+  name                String              @unique
+  
+  baseRatePerKm       Float               @default(0.5)
+  peakHourMultiplier  Float               @default(1.5)
+  evDiscount          Float               @default(0.1)
+  congestionMultiplier Float              @default(1.2)
+  
+  peakHourStart       Int                 @default(8)  // Hour of day
+  peakHourEnd         Int                 @default(10) // Hour of day
+  
+  isActive            Boolean             @default(true)
+  
+  createdAt           DateTime            @default(now())
+  updatedAt           DateTime            @updatedAt
+  
+  @@index([isActive])
+}
