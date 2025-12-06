@@ -85,8 +85,9 @@ export class TripsService {
     // Get congestion factor (mock for now)
     const congestionFactor = this.getCongestionFactor();
 
-    // Calculate cost: Cost = (Base Rate * KM) + (Congestion Factor)
-    const totalCost = trip.baseRate * distanceKm * congestionFactor;
+    // Calculate cost: Cost = (Base Rate * KM) × (Congestion Factor)
+    // Ensure distance is positive to prevent incorrect billing
+    const totalCost = trip.baseRate * Math.max(0, distanceKm) * congestionFactor;
 
     // Calculate eco points
     const ecoPointsEarned = this.calculateEcoPoints(trip.telemetryData);

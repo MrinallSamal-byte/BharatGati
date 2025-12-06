@@ -48,10 +48,11 @@ export class AuthService {
 
     // Create wallet for regular users
     if (user.role === 'USER') {
+      const initialBalance = parseFloat(process.env.INITIAL_WALLET_BALANCE || '1000');
       await this.prisma.wallet.create({
         data: {
           userId: user.id,
-          balance: 1000, // Initial bonus
+          balance: initialBalance, // Initial bonus
         },
       });
 
