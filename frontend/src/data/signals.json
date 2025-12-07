@@ -1,0 +1,40 @@
+[
+  {
+    "id": "signal-1",
+    "location": {
+      "lat": 19.0760,
+      "lng": 72.8777
+    },
+    "intersection": "Andheri West Junction",
+    "currentTiming": {
+      "northSouth": 45,
+      "eastWest": 35
+    },
+    "recommendedTiming": {
+      "northSouth": 50,
+      "eastWest": 30
+    },
+    "avgWaitTime": 38,
+    "congestionScore": 72,
+    "optimizationPotential": "HIGH"
+  },
+  {
+    "id": "signal-2",
+    "location": {
+      "lat": 19.0896,
+      "lng": 72.8656
+    },
+    "intersection": "Malad Link Road Cross",
+    "currentTiming": {
+      "northSouth": 40,
+      "eastWest": 40
+    },
+    "recommendedTiming": {
+      "northSouth": 35,
+      "eastWest": 45
+    },
+    "avgWaitTime": 42,
+    "congestionScore": 65,
+    "optimizationPotential": "MEDIUM"
+  }
+]

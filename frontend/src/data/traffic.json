@@ -1,0 +1,33 @@
+[
+  {
+    "id": "traffic-1",
+    "roadName": "Western Express Highway",
+    "segment": "Andheri to Malad",
+    "congestionLevel": 85,
+    "avgSpeed": 15,
+    "vehicleCount": 450,
+    "timestamp": "2024-12-07T12:00:00Z",
+    "coordinates": [
+      {"lat": 19.0760, "lng": 72.8777},
+      {"lat": 19.1136, "lng": 72.8697}
+    ]
+  },
+  {
+    "id": "traffic-2",
+    "roadName": "Link Road",
+    "segment": "Malad to Borivali",
+    "congestionLevel": 45,
+    "avgSpeed": 32,
+    "vehicleCount": 220,
+    "timestamp": "2024-12-07T12:00:00Z"
+  },
+  {
+    "id": "traffic-3",
+    "roadName": "SV Road",
+    "segment": "Goregaon to Jogeshwari",
+    "congestionLevel": 65,
+    "avgSpeed": 22,
+    "vehicleCount": 340,
+    "timestamp": "2024-12-07T12:00:00Z"
+  }
+]

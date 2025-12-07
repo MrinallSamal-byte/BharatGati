@@ -1,0 +1,20 @@
+[
+  {
+    "id": "user-1",
+    "email": "user@test.com",
+    "password": "user123",
+    "firstName": "John",
+    "lastName": "Doe",
+    "role": "USER",
+    "phone": "+91 9876543210"
+  },
+  {
+    "id": "admin-1",
+    "email": "admin@test.com",
+    "password": "admin123",
+    "firstName": "Admin",
+    "lastName": "User",
+    "role": "ADMIN",
+    "phone": "+91 9876543211"
+  }
+]

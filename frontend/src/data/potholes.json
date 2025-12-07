@@ -1,0 +1,44 @@
+[
+  {
+    "id": "pothole-1",
+    "location": {
+      "lat": 19.0760,
+      "lng": 72.8777
+    },
+    "address": "Western Express Highway, near Andheri Station",
+    "severity": "HIGH",
+    "size": "LARGE",
+    "reportedAt": "2024-12-05T08:30:00Z",
+    "status": "PENDING",
+    "priority": 1,
+    "estimatedRepairCost": 25000
+  },
+  {
+    "id": "pothole-2",
+    "location": {
+      "lat": 19.0896,
+      "lng": 72.8656
+    },
+    "address": "Link Road, Malad",
+    "severity": "MEDIUM",
+    "size": "MEDIUM",
+    "reportedAt": "2024-12-04T14:20:00Z",
+    "status": "IN_PROGRESS",
+    "priority": 2,
+    "estimatedRepairCost": 15000
+  },
+  {
+    "id": "pothole-3",
+    "location": {
+      "lat": 19.1136,
+      "lng": 72.8697
+    },
+    "address": "SV Road, Goregaon",
+    "severity": "LOW",
+    "size": "SMALL",
+    "reportedAt": "2024-12-03T10:15:00Z",
+    "status": "COMPLETED",
+    "priority": 3,
+    "estimatedRepairCost": 8000
+  }
+]

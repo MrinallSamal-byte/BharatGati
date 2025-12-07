@@ -1,0 +1,44 @@
+[
+  {
+    "id": "charger-1",
+    "name": "Mall Parking EV Station",
+    "location": {
+      "lat": 19.0760,
+      "lng": 72.8777
+    },
+    "address": "Infinity Mall, Andheri West",
+    "totalSlots": 8,
+    "availableSlots": 3,
+    "chargingSpeed": "FAST",
+    "pricePerKwh": 12,
+    "avgWaitTime": 15
+  },
+  {
+    "id": "charger-2",
+    "name": "Metro Station Charging Hub",
+    "location": {
+      "lat": 19.0896,
+      "lng": 72.8656
+    },
+    "address": "Malad Metro Station",
+    "totalSlots": 12,
+    "availableSlots": 8,
+    "chargingSpeed": "MEDIUM",
+    "pricePerKwh": 10,
+    "avgWaitTime": 5
+  },
+  {
+    "id": "charger-3",
+    "name": "Business Park Charging Point",
+    "location": {
+      "lat": 19.1136,
+      "lng": 72.8697
+    },
+    "address": "Mindspace, Goregaon",
+    "totalSlots": 6,
+    "availableSlots": 0,
+    "chargingSpeed": "FAST",
+    "pricePerKwh": 15,
+    "avgWaitTime": 45
+  }
+]

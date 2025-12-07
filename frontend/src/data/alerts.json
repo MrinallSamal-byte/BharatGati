@@ -1,0 +1,41 @@
+[
+  {
+    "id": "alert-1",
+    "type": "POTHOLE",
+    "severity": "HIGH",
+    "location": {
+      "lat": 19.0760,
+      "lng": 72.8777
+    },
+    "address": "Western Express Highway, Andheri",
+    "description": "Large pothole causing traffic slowdown",
+    "reportedAt": "2024-12-07T10:30:00Z",
+    "status": "ACTIVE"
+  },
+  {
+    "id": "alert-2",
+    "type": "ACCIDENT",
+    "severity": "CRITICAL",
+    "location": {
+      "lat": 19.0896,
+      "lng": 72.8656
+    },
+    "address": "Link Road, Malad",
+    "description": "Two-vehicle collision blocking right lane",
+    "reportedAt": "2024-12-07T11:15:00Z",
+    "status": "ACTIVE"
+  },
+  {
+    "id": "alert-3",
+    "type": "ROADBLOCK",
+    "severity": "MEDIUM",
+    "location": {
+      "lat": 19.1136,
+      "lng": 72.8697
+    },
+    "address": "SV Road, Goregaon",
+    "description": "Construction work - one lane closed",
+    "reportedAt": "2024-12-06T08:00:00Z",
+    "status": "ACTIVE"
+  }
+]
