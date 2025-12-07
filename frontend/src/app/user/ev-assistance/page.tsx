@@ -146,7 +146,12 @@ export default function EVAssistancePage() {
   )
 }
 
-function StatCard({ icon, title, value, subtitle }: any) {
+function StatCard({ icon, title, value, subtitle }: {
+  icon: React.ReactNode
+  title: string
+  value: string
+  subtitle: string
+}) {
   return (
     <div className="glass-dark rounded-xl p-6">
       <div className="mb-4">{icon}</div>

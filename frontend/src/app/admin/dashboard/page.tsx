@@ -196,7 +196,13 @@ export default function AdminDashboardPage() {
   )
 }
 
-function StatCard({ icon, title, value, subtitle, color }: any) {
+function StatCard({ icon, title, value, subtitle, color }: {
+  icon: React.ReactNode
+  title: string
+  value: string
+  subtitle: string
+  color: string
+}) {
   return (
     <div className="glass-dark rounded-xl p-6 hover:bg-white/10 transition-all">
       <div className="flex items-center justify-between mb-4">
@@ -209,7 +215,11 @@ function StatCard({ icon, title, value, subtitle, color }: any) {
   )
 }
 
-function StatusItem({ label, status, color }: any) {
+function StatusItem({ label, status, color }: {
+  label: string
+  status: string
+  color: string
+}) {
   return (
     <div className="flex items-center justify-between p-3 rounded-lg bg-white/5">
       <span className="text-white font-medium">{label}</span>
@@ -224,7 +234,11 @@ function StatusItem({ label, status, color }: any) {
   )
 }
 
-function ActivityItem({ title, time, type }: any) {
+function ActivityItem({ title, time, type }: {
+  title: string
+  time: string
+  type: 'info' | 'warning' | 'error' | 'success'
+}) {
   const colors = {
     info: 'bg-blue-500/20 text-blue-400',
     warning: 'bg-yellow-500/20 text-yellow-400',

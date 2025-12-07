@@ -87,7 +87,13 @@ export default function SettingsPage() {
   )
 }
 
-function SettingToggle({ label, description, checked, onChange, icon }: any) {
+function SettingToggle({ label, description, checked, onChange, icon }: {
+  label: string
+  description: string
+  checked: boolean
+  onChange: (value: boolean) => void
+  icon?: React.ReactNode
+}) {
   return (
     <div className="flex items-center justify-between p-4 rounded-lg bg-white/5">
       <div className="flex items-center space-x-3">
