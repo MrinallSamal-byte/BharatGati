@@ -1,0 +1,36 @@
+[
+  {
+    "id": "vehicle-1",
+    "userId": "user-1",
+    "registrationNumber": "MH01AB1234",
+    "make": "Maruti Suzuki",
+    "model": "Swift",
+    "year": 2022,
+    "vehicleType": "SEDAN",
+    "isEV": false,
+    "status": "IDLE",
+    "currentLocation": {
+      "lat": 19.0760,
+      "lng": 72.8777
+    },
+    "batteryLevel": null,
+    "fuelLevel": 85
+  },
+  {
+    "id": "vehicle-2",
+    "userId": "user-1",
+    "registrationNumber": "MH02CD5678",
+    "make": "Tata",
+    "model": "Nexon EV",
+    "year": 2023,
+    "vehicleType": "SUV",
+    "isEV": true,
+    "status": "MOVING",
+    "currentLocation": {
+      "lat": 19.0896,
+      "lng": 72.8656
+    },
+    "batteryLevel": 67,
+    "fuelLevel": null
+  }
+]

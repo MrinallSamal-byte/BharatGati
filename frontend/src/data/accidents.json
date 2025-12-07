@@ -1,0 +1,47 @@
+[
+  {
+    "id": "accident-1",
+    "location": {
+      "lat": 19.0896,
+      "lng": 72.8656
+    },
+    "address": "Link Road, Malad West",
+    "severity": "HIGH",
+    "vehiclesInvolved": 2,
+    "injuries": 1,
+    "fatalities": 0,
+    "reportedAt": "2024-12-07T11:15:00Z",
+    "status": "UNDER_INVESTIGATION",
+    "description": "Two-car collision at intersection"
+  },
+  {
+    "id": "accident-2",
+    "location": {
+      "lat": 19.1136,
+      "lng": 72.8697
+    },
+    "address": "SV Road, Goregaon East",
+    "severity": "MEDIUM",
+    "vehiclesInvolved": 1,
+    "injuries": 0,
+    "fatalities": 0,
+    "reportedAt": "2024-12-06T15:30:00Z",
+    "status": "RESOLVED",
+    "description": "Single vehicle hit roadside barrier"
+  },
+  {
+    "id": "accident-3",
+    "location": {
+      "lat": 19.0544,
+      "lng": 72.8320
+    },
+    "address": "Eastern Express Highway, Vikhroli",
+    "severity": "LOW",
+    "vehiclesInvolved": 2,
+    "injuries": 0,
+    "fatalities": 0,
+    "reportedAt": "2024-12-05T09:45:00Z",
+    "status": "RESOLVED",
+    "description": "Minor rear-end collision"
+  }
+]
