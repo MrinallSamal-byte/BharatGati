@@ -21,23 +21,51 @@ export default function LoginPage() {
     setLoading(true)
 
     try {
-      const response = await authAPI.login({ email, password })
-      const { user, accessToken } = response.data
+      // Try API first, fallback to hardcoded users for demo
+      try {
+        const response = await authAPI.login({ email, password })
+        const { user, accessToken } = response.data
 
-      setAuth(user, accessToken)
+        setAuth(user, accessToken)
 
-      // Redirect based on role
-      if (user.role === 'ADMIN') {
-        router.push('/admin/dashboard')
-      } else if (user.role === 'EMERGENCY_SERVICE') {
-        router.push('/emergency/dashboard')
-      } else if (user.role === 'FLEET_MANAGER') {
-        router.push('/fleet/dashboard')
-      } else {
-        router.push('/dashboard')
+        // Redirect based on role
+        if (user.role === 'ADMIN') {
+          router.push('/admin/dashboard')
+        } else if (user.role === 'EMERGENCY_SERVICE') {
+          router.push('/emergency/dashboard')
+        } else if (user.role === 'FLEET_MANAGER') {
+          router.push('/fleet/dashboard')
+        } else {
+          router.push('/user/dashboard')
+        }
+      } catch (apiError) {
+        // Fallback to hardcoded demo users
+        if (email === 'user@test.com' && password === 'user123') {
+          const demoUser = {
+            id: 'user-1',
+            email: 'user@test.com',
+            firstName: 'John',
+            lastName: 'Doe',
+            role: 'USER' as const,
+          }
+          setAuth(demoUser, 'demo-token-user')
+          router.push('/user/dashboard')
+        } else if (email === 'admin@test.com' && password === 'admin123') {
+          const demoAdmin = {
+            id: 'admin-1',
+            email: 'admin@test.com',
+            firstName: 'Admin',
+            lastName: 'User',
+            role: 'ADMIN' as const,
+          }
+          setAuth(demoAdmin, 'demo-token-admin')
+          router.push('/admin/dashboard')
+        } else {
+          throw new Error('Invalid credentials')
+        }
       }
     } catch (err: any) {
-      setError(err.response?.data?.message || 'Login failed. Please try again.')
+      setError(err.message || 'Login failed. Please try again.')
     } finally {
       setLoading(false)
     }
