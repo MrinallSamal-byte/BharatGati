@@ -2,3 +2,4 @@
 
 - 2025-12-30: Checked the wording of a few headings; noted one to shorten.
 - 2026-01-03: Read through the setup section once more and noted one sentence to simplify.
+- 2026-01-05: Revisited an old note and confirmed it is still relevant.
