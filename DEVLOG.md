@@ -4,3 +4,4 @@
 - 2026-01-03: Read through the setup section once more and noted one sentence to simplify.
 - 2026-01-05: Revisited an old note and confirmed it is still relevant.
 - 2026-01-10: Checked the notes against the current state of the repo.
+- 2026-01-13: Did a quick read-through of the main entry points for context.
