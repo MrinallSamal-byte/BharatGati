@@ -5,3 +5,4 @@
 - 2026-01-05: Revisited an old note and confirmed it is still relevant.
 - 2026-01-10: Checked the notes against the current state of the repo.
 - 2026-01-13: Did a quick read-through of the main entry points for context.
+- 2026-01-17: Skimmed the project layout after a short break and listed the next small tasks.
