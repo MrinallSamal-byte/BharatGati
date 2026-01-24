@@ -7,3 +7,4 @@
 - 2026-01-13: Did a quick read-through of the main entry points for context.
 - 2026-01-17: Skimmed the project layout after a short break and listed the next small tasks.
 - 2026-01-19: Took stock of what is done and what is still open in this repo.
+- 2026-01-24: Looked through the recent changes once more before moving on.
