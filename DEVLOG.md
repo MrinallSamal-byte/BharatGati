@@ -11,3 +11,4 @@
 - 2026-01-27: Noted a couple of comments that could be worded better later.
 - 2026-01-31: Small planning note: split the next batch of work into two short sessions.
 - 2026-02-04: Spent a few minutes outlining a clearer quick-start example.
+- 2026-02-06: Reviewed the folder tree and confirmed the notes match what is actually there.
