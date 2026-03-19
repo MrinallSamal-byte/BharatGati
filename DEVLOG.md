@@ -16,3 +16,4 @@
 - 2026-12-31: left a short note about what to pick up next time.
 - 2026-01-12: Quick check of the local environment; dependencies were already in place.
 - 2026-02-03: Read through the older notes and merged the duplicates.
+- 2026-03-19: Jotted down two follow-up questions about the current structure.
