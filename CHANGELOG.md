@@ -6,3 +6,4 @@ Documentation improvement series (docs-only PRs). Each entry is one merged PR fr
 
 - 2026-12-01: Add auth module operations handbook note (Dec 2026 docs #001).
 - 2026-12-01: Add jwt auth guard operations handbook note (Dec 2026 docs #002).
+- 2026-12-01: Add roles guard and decorators operations handbook note (Dec 2026 docs #003).
