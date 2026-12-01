@@ -305,3 +305,9 @@ For issues or questions:
 ---
 
 **Built with ❤️ for smarter, greener urban mobility**
+
+## December 2026 documentation notes
+
+One docs-only improvement per PR during December 2026:
+
+- [Auth module — operations handbook](docs/dec-2026-notes/001-auth-module-operations-handbook.md) (2026-12-01)
