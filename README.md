@@ -311,3 +311,4 @@ For issues or questions:
 One docs-only improvement per PR during December 2026:
 
 - [Auth module — operations handbook](docs/dec-2026-notes/001-auth-module-operations-handbook.md) (2026-12-01)
+- [JWT auth guard — operations handbook](docs/dec-2026-notes/002-jwt-auth-guard-operations-handbook.md) (2026-12-01)
