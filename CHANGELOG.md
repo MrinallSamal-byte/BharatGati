@@ -13,3 +13,4 @@ Documentation improvement series (docs-only PRs). Each entry is one merged PR fr
 - 2026-12-02: Add violations module operations handbook note (Dec 2026 docs #007).
 - 2026-12-02: Add gamification module operations handbook note (Dec 2026 docs #008).
 - 2026-12-02: Add infrastructure module operations handbook note (Dec 2026 docs #009).
+- 2026-12-02: Add simulation module operations handbook note (Dec 2026 docs #010).
