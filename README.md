@@ -319,3 +319,4 @@ One docs-only improvement per PR during December 2026:
 - [Violations module — operations handbook](docs/dec-2026-notes/007-violations-module-operations-handbook.md) (2026-12-02)
 - [Gamification module — operations handbook](docs/dec-2026-notes/008-gamification-module-operations-handbook.md) (2026-12-02)
 - [Infrastructure module — operations handbook](docs/dec-2026-notes/009-infrastructure-module-operations-handbook.md) (2026-12-02)
+- [Simulation module — operations handbook](docs/dec-2026-notes/010-simulation-module-operations-handbook.md) (2026-12-02)
