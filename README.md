@@ -324,3 +324,4 @@ One docs-only improvement per PR during December 2026:
 - [Prisma database service — operations handbook](docs/dec-2026-notes/012-prisma-database-service-operations-handbook.md) (2026-12-02)
 - [Admin dashboard page — operations handbook](docs/dec-2026-notes/013-admin-dashboard-page-operations-handbook.md) (2026-12-02)
 - [Traffic heatmap page — operations handbook](docs/dec-2026-notes/014-traffic-heatmap-page-operations-handbook.md) (2026-12-02)
+- [Signal optimization page — operations handbook](docs/dec-2026-notes/015-signal-optimization-page-operations-handbook.md) (2026-12-03)
