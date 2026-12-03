@@ -326,3 +326,4 @@ One docs-only improvement per PR during December 2026:
 - [Traffic heatmap page — operations handbook](docs/dec-2026-notes/014-traffic-heatmap-page-operations-handbook.md) (2026-12-02)
 - [Signal optimization page — operations handbook](docs/dec-2026-notes/015-signal-optimization-page-operations-handbook.md) (2026-12-03)
 - [EV forecasting page — operations handbook](docs/dec-2026-notes/016-ev-forecasting-page-operations-handbook.md) (2026-12-03)
+- [User driving score page — operations handbook](docs/dec-2026-notes/017-user-driving-score-page-operations-handbook.md) (2026-12-03)
