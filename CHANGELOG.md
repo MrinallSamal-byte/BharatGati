@@ -24,3 +24,4 @@ Documentation improvement series (docs-only PRs). Each entry is one merged PR fr
 - 2026-12-03: Add user trips page operations handbook note (Dec 2026 docs #018).
 - 2026-12-03: Add user wallet page operations handbook note (Dec 2026 docs #019).
 - 2026-12-03: Add frontend api client operations handbook note (Dec 2026 docs #020).
+- 2026-12-03: Add auth module troubleshooting guide note (Dec 2026 docs #021).
