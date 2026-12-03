@@ -329,3 +329,4 @@ One docs-only improvement per PR during December 2026:
 - [User driving score page — operations handbook](docs/dec-2026-notes/017-user-driving-score-page-operations-handbook.md) (2026-12-03)
 - [User trips page — operations handbook](docs/dec-2026-notes/018-user-trips-page-operations-handbook.md) (2026-12-03)
 - [User wallet page — operations handbook](docs/dec-2026-notes/019-user-wallet-page-operations-handbook.md) (2026-12-03)
+- [Frontend API client — operations handbook](docs/dec-2026-notes/020-frontend-api-client-operations-handbook.md) (2026-12-03)
