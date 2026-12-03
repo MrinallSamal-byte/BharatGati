@@ -20,3 +20,4 @@ Documentation improvement series (docs-only PRs). Each entry is one merged PR fr
 - 2026-12-02: Add traffic heatmap page operations handbook note (Dec 2026 docs #014).
 - 2026-12-03: Add signal optimization page operations handbook note (Dec 2026 docs #015).
 - 2026-12-03: Add ev forecasting page operations handbook note (Dec 2026 docs #016).
+- 2026-12-03: Add user driving score page operations handbook note (Dec 2026 docs #017).
