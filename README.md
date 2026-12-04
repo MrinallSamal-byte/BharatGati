@@ -337,3 +337,4 @@ One docs-only improvement per PR during December 2026:
 - [Trips module — troubleshooting guide](docs/dec-2026-notes/025-trips-module-troubleshooting-guide.md) (2026-12-04)
 - [Wallet module — troubleshooting guide](docs/dec-2026-notes/026-wallet-module-troubleshooting-guide.md) (2026-12-04)
 - [Violations module — troubleshooting guide](docs/dec-2026-notes/027-violations-module-troubleshooting-guide.md) (2026-12-04)
+- [Gamification module — troubleshooting guide](docs/dec-2026-notes/028-gamification-module-troubleshooting-guide.md) (2026-12-04)
