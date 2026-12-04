@@ -34,3 +34,4 @@ Documentation improvement series (docs-only PRs). Each entry is one merged PR fr
 - 2026-12-04: Add gamification module troubleshooting guide note (Dec 2026 docs #028).
 - 2026-12-04: Add infrastructure module troubleshooting guide note (Dec 2026 docs #029).
 - 2026-12-04: Add simulation module troubleshooting guide note (Dec 2026 docs #030).
+- 2026-12-05: Add users module troubleshooting guide note (Dec 2026 docs #031).
