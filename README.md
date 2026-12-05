@@ -346,3 +346,4 @@ One docs-only improvement per PR during December 2026:
 - [Traffic heatmap page — troubleshooting guide](docs/dec-2026-notes/034-traffic-heatmap-page-troubleshooting-guide.md) (2026-12-05)
 - [Signal optimization page — troubleshooting guide](docs/dec-2026-notes/035-signal-optimization-page-troubleshooting-guide.md) (2026-12-05)
 - [EV forecasting page — troubleshooting guide](docs/dec-2026-notes/036-ev-forecasting-page-troubleshooting-guide.md) (2026-12-05)
+- [User driving score page — troubleshooting guide](docs/dec-2026-notes/037-user-driving-score-page-troubleshooting-guide.md) (2026-12-05)
