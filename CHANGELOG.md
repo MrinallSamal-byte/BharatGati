@@ -16,3 +16,4 @@ Documentation improvement series (docs-only PRs). Each entry is one merged PR fr
 - 2026-12-02: Add simulation module operations handbook note (Dec 2026 docs #010).
 - 2026-12-02: Add users module operations handbook note (Dec 2026 docs #011).
 - 2026-12-02: Add prisma database service operations handbook note (Dec 2026 docs #012).
+- 2026-12-02: Add admin dashboard page operations handbook note (Dec 2026 docs #013).
