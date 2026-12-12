@@ -345,3 +345,4 @@ One docs-only improvement per PR during December 2026:
 - [Admin dashboard page — troubleshooting guide](docs/dec-2026-notes/033-admin-dashboard-page-troubleshooting-guide.md) (2026-12-05)
 - [Traffic heatmap page — troubleshooting guide](docs/dec-2026-notes/034-traffic-heatmap-page-troubleshooting-guide.md) (2026-12-05)
 - [Signal optimization page — troubleshooting guide](docs/dec-2026-notes/035-signal-optimization-page-troubleshooting-guide.md) (2026-12-05)
+- [EV forecasting page — troubleshooting guide](docs/dec-2026-notes/036-ev-forecasting-page-troubleshooting-guide.md) (2026-12-05)
