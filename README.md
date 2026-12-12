@@ -321,3 +321,4 @@ One docs-only improvement per PR during December 2026:
 - [Infrastructure module — operations handbook](docs/dec-2026-notes/009-infrastructure-module-operations-handbook.md) (2026-12-02)
 - [Simulation module — operations handbook](docs/dec-2026-notes/010-simulation-module-operations-handbook.md) (2026-12-02)
 - [Users module — operations handbook](docs/dec-2026-notes/011-users-module-operations-handbook.md) (2026-12-02)
+- [Prisma database service — operations handbook](docs/dec-2026-notes/012-prisma-database-service-operations-handbook.md) (2026-12-02)
