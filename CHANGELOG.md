@@ -38,3 +38,4 @@ Documentation improvement series (docs-only PRs). Each entry is one merged PR fr
 - 2026-12-05: Add prisma database service troubleshooting guide note (Dec 2026 docs #032).
 - 2026-12-05: Add admin dashboard page troubleshooting guide note (Dec 2026 docs #033).
 - 2026-12-05: Add traffic heatmap page troubleshooting guide note (Dec 2026 docs #034).
+- 2026-12-05: Add signal optimization page troubleshooting guide note (Dec 2026 docs #035).
