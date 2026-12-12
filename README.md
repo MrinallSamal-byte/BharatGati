@@ -315,3 +315,4 @@ One docs-only improvement per PR during December 2026:
 - [Roles guard and decorators — operations handbook](docs/dec-2026-notes/003-roles-guard-and-decorators-operations-handbook.md) (2026-12-01)
 - [Fleet module — operations handbook](docs/dec-2026-notes/004-fleet-module-operations-handbook.md) (2026-12-01)
 - [Trips module — operations handbook](docs/dec-2026-notes/005-trips-module-operations-handbook.md) (2026-12-01)
+- [Wallet module — operations handbook](docs/dec-2026-notes/006-wallet-module-operations-handbook.md) (2026-12-01)
