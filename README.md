@@ -340,3 +340,4 @@ One docs-only improvement per PR during December 2026:
 - [Gamification module — troubleshooting guide](docs/dec-2026-notes/028-gamification-module-troubleshooting-guide.md) (2026-12-04)
 - [Infrastructure module — troubleshooting guide](docs/dec-2026-notes/029-infrastructure-module-troubleshooting-guide.md) (2026-12-04)
 - [Simulation module — troubleshooting guide](docs/dec-2026-notes/030-simulation-module-troubleshooting-guide.md) (2026-12-04)
+- [Users module — troubleshooting guide](docs/dec-2026-notes/031-users-module-troubleshooting-guide.md) (2026-12-05)
