@@ -31,3 +31,4 @@ Documentation improvement series (docs-only PRs). Each entry is one merged PR fr
 - 2026-12-04: Add trips module troubleshooting guide note (Dec 2026 docs #025).
 - 2026-12-04: Add wallet module troubleshooting guide note (Dec 2026 docs #026).
 - 2026-12-04: Add violations module troubleshooting guide note (Dec 2026 docs #027).
+- 2026-12-04: Add gamification module troubleshooting guide note (Dec 2026 docs #028).
