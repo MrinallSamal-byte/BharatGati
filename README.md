@@ -348,3 +348,4 @@ One docs-only improvement per PR during December 2026:
 - [EV forecasting page — troubleshooting guide](docs/dec-2026-notes/036-ev-forecasting-page-troubleshooting-guide.md) (2026-12-05)
 - [User driving score page — troubleshooting guide](docs/dec-2026-notes/037-user-driving-score-page-troubleshooting-guide.md) (2026-12-05)
 - [User trips page — troubleshooting guide](docs/dec-2026-notes/038-user-trips-page-troubleshooting-guide.md) (2026-12-05)
+- [User wallet page — troubleshooting guide](docs/dec-2026-notes/039-user-wallet-page-troubleshooting-guide.md) (2026-12-05)
