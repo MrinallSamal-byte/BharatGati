@@ -342,3 +342,4 @@ One docs-only improvement per PR during December 2026:
 - [Simulation module — troubleshooting guide](docs/dec-2026-notes/030-simulation-module-troubleshooting-guide.md) (2026-12-04)
 - [Users module — troubleshooting guide](docs/dec-2026-notes/031-users-module-troubleshooting-guide.md) (2026-12-05)
 - [Prisma database service — troubleshooting guide](docs/dec-2026-notes/032-prisma-database-service-troubleshooting-guide.md) (2026-12-05)
+- [Admin dashboard page — troubleshooting guide](docs/dec-2026-notes/033-admin-dashboard-page-troubleshooting-guide.md) (2026-12-05)
