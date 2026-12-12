@@ -314,3 +314,4 @@ One docs-only improvement per PR during December 2026:
 - [JWT auth guard — operations handbook](docs/dec-2026-notes/002-jwt-auth-guard-operations-handbook.md) (2026-12-01)
 - [Roles guard and decorators — operations handbook](docs/dec-2026-notes/003-roles-guard-and-decorators-operations-handbook.md) (2026-12-01)
 - [Fleet module — operations handbook](docs/dec-2026-notes/004-fleet-module-operations-handbook.md) (2026-12-01)
+- [Trips module — operations handbook](docs/dec-2026-notes/005-trips-module-operations-handbook.md) (2026-12-01)
