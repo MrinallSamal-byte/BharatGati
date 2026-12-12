@@ -43,3 +43,64 @@ Documentation improvement series (docs-only PRs). Each entry is one merged PR fr
 - 2026-12-05: Add user driving score page troubleshooting guide note (Dec 2026 docs #037).
 - 2026-12-05: Add user trips page troubleshooting guide note (Dec 2026 docs #038).
 - 2026-12-05: Add user wallet page troubleshooting guide note (Dec 2026 docs #039).
+- 2026-12-06: Add frontend api client troubleshooting guide note (Dec 2026 docs #040).
+- 2026-12-06: Add auth module accessibility checklist note (Dec 2026 docs #041).
+- 2026-12-06: Add jwt auth guard accessibility checklist note (Dec 2026 docs #042).
+- 2026-12-06: Add roles guard and decorators accessibility checklist note (Dec 2026 docs #043).
+- 2026-12-06: Add fleet module accessibility checklist note (Dec 2026 docs #044).
+- 2026-12-06: Add trips module accessibility checklist note (Dec 2026 docs #045).
+- 2026-12-06: Add wallet module accessibility checklist note (Dec 2026 docs #046).
+- 2026-12-06: Add violations module accessibility checklist note (Dec 2026 docs #047).
+- 2026-12-07: Add gamification module accessibility checklist note (Dec 2026 docs #048).
+- 2026-12-07: Add infrastructure module accessibility checklist note (Dec 2026 docs #049).
+- 2026-12-07: Add simulation module accessibility checklist note (Dec 2026 docs #050).
+- 2026-12-07: Add users module accessibility checklist note (Dec 2026 docs #051).
+- 2026-12-07: Add prisma database service accessibility checklist note (Dec 2026 docs #052).
+- 2026-12-07: Add admin dashboard page accessibility checklist note (Dec 2026 docs #053).
+- 2026-12-07: Add traffic heatmap page accessibility checklist note (Dec 2026 docs #054).
+- 2026-12-07: Add signal optimization page accessibility checklist note (Dec 2026 docs #055).
+- 2026-12-08: Add ev forecasting page accessibility checklist note (Dec 2026 docs #056).
+- 2026-12-08: Add user driving score page accessibility checklist note (Dec 2026 docs #057).
+- 2026-12-08: Add user trips page accessibility checklist note (Dec 2026 docs #058).
+- 2026-12-08: Add user wallet page accessibility checklist note (Dec 2026 docs #059).
+- 2026-12-08: Add frontend api client accessibility checklist note (Dec 2026 docs #060).
+- 2026-12-08: Add auth module testing notes note (Dec 2026 docs #061).
+- 2026-12-08: Add jwt auth guard testing notes note (Dec 2026 docs #062).
+- 2026-12-08: Add roles guard and decorators testing notes note (Dec 2026 docs #063).
+- 2026-12-09: Add fleet module testing notes note (Dec 2026 docs #064).
+- 2026-12-09: Add trips module testing notes note (Dec 2026 docs #065).
+- 2026-12-09: Add wallet module testing notes note (Dec 2026 docs #066).
+- 2026-12-09: Add violations module testing notes note (Dec 2026 docs #067).
+- 2026-12-09: Add gamification module testing notes note (Dec 2026 docs #068).
+- 2026-12-09: Add infrastructure module testing notes note (Dec 2026 docs #069).
+- 2026-12-09: Add simulation module testing notes note (Dec 2026 docs #070).
+- 2026-12-09: Add users module testing notes note (Dec 2026 docs #071).
+- 2026-12-09: Add prisma database service testing notes note (Dec 2026 docs #072).
+- 2026-12-10: Add admin dashboard page testing notes note (Dec 2026 docs #073).
+- 2026-12-10: Add traffic heatmap page testing notes note (Dec 2026 docs #074).
+- 2026-12-10: Add signal optimization page testing notes note (Dec 2026 docs #075).
+- 2026-12-10: Add ev forecasting page testing notes note (Dec 2026 docs #076).
+- 2026-12-10: Add user driving score page testing notes note (Dec 2026 docs #077).
+- 2026-12-10: Add user trips page testing notes note (Dec 2026 docs #078).
+- 2026-12-10: Add user wallet page testing notes note (Dec 2026 docs #079).
+- 2026-12-10: Add frontend api client testing notes note (Dec 2026 docs #080).
+- 2026-12-11: Add auth module maintenance checklist note (Dec 2026 docs #081).
+- 2026-12-11: Add jwt auth guard maintenance checklist note (Dec 2026 docs #082).
+- 2026-12-11: Add roles guard and decorators maintenance checklist note (Dec 2026 docs #083).
+- 2026-12-11: Add fleet module maintenance checklist note (Dec 2026 docs #084).
+- 2026-12-11: Add trips module maintenance checklist note (Dec 2026 docs #085).
+- 2026-12-11: Add wallet module maintenance checklist note (Dec 2026 docs #086).
+- 2026-12-11: Add violations module maintenance checklist note (Dec 2026 docs #087).
+- 2026-12-11: Add gamification module maintenance checklist note (Dec 2026 docs #088).
+- 2026-12-12: Add infrastructure module maintenance checklist note (Dec 2026 docs #089).
+- 2026-12-12: Add simulation module maintenance checklist note (Dec 2026 docs #090).
+- 2026-12-12: Add users module maintenance checklist note (Dec 2026 docs #091).
+- 2026-12-12: Add prisma database service maintenance checklist note (Dec 2026 docs #092).
+- 2026-12-12: Add admin dashboard page maintenance checklist note (Dec 2026 docs #093).
+- 2026-12-12: Add traffic heatmap page maintenance checklist note (Dec 2026 docs #094).
+- 2026-12-12: Add signal optimization page maintenance checklist note (Dec 2026 docs #095).
+- 2026-12-12: Add ev forecasting page maintenance checklist note (Dec 2026 docs #096).
+- 2026-12-13: Add user driving score page maintenance checklist note (Dec 2026 docs #097).
+- 2026-12-13: Add user trips page maintenance checklist note (Dec 2026 docs #098).
+- 2026-12-13: Add user wallet page maintenance checklist note (Dec 2026 docs #099).
+- 2026-12-13: Add frontend api client maintenance checklist note (Dec 2026 docs #100).
