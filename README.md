@@ -331,3 +331,4 @@ One docs-only improvement per PR during December 2026:
 - [User wallet page — operations handbook](docs/dec-2026-notes/019-user-wallet-page-operations-handbook.md) (2026-12-03)
 - [Frontend API client — operations handbook](docs/dec-2026-notes/020-frontend-api-client-operations-handbook.md) (2026-12-03)
 - [Auth module — troubleshooting guide](docs/dec-2026-notes/021-auth-module-troubleshooting-guide.md) (2026-12-03)
+- [JWT auth guard — troubleshooting guide](docs/dec-2026-notes/022-jwt-auth-guard-troubleshooting-guide.md) (2026-12-03)
