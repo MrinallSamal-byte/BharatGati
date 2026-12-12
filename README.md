@@ -333,3 +333,4 @@ One docs-only improvement per PR during December 2026:
 - [Auth module — troubleshooting guide](docs/dec-2026-notes/021-auth-module-troubleshooting-guide.md) (2026-12-03)
 - [JWT auth guard — troubleshooting guide](docs/dec-2026-notes/022-jwt-auth-guard-troubleshooting-guide.md) (2026-12-03)
 - [Roles guard and decorators — troubleshooting guide](docs/dec-2026-notes/023-roles-guard-and-decorators-troubleshooting-guide.md) (2026-12-04)
+- [Fleet module — troubleshooting guide](docs/dec-2026-notes/024-fleet-module-troubleshooting-guide.md) (2026-12-04)
