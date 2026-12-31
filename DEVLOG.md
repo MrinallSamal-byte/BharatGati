@@ -13,3 +13,4 @@
 - 2026-02-04: Spent a few minutes outlining a clearer quick-start example.
 - 2026-02-06: Reviewed the folder tree and confirmed the notes match what is actually there.
 - 2026-06-08: Added a reminder to look at naming consistency in a future pass.
+- 2026-12-31: left a short note about what to pick up next time.
